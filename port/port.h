@@ -8,6 +8,7 @@
 #define PORT_WEB 0
 #define PORT_TWO_SCREENS 1
 #define PORT_CUSTOM_MUSIC 0  // Custom Music is for Windows, Linux and Android only
+#define PORT_GALLERY 0       // F2 screenshots, Gallery & Photo Editor (Windows/Linux only)
 #define PORT_QUIT_BOMB 0     // no Quit Game bomb: HOME closes the game here
 #define PORT_HAS_SENSITIVITY 1
 #define PORT_PAUSE_BUTTON 0
