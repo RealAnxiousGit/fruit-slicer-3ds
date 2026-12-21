@@ -21,6 +21,14 @@ static const s16* sMusicPcm;
 static u32 sMusicFrames, sHeadFrom;
 static bool sMusicLoop;
 
+// Speaker boost for real 3DS/2DS XL hardware so SFX & music clear ambient/fan noise.
+static constexpr float kMusicBoost = 1.65f;
+static constexpr float kSfxBoost = 1.85f;
+static inline float boostGain(float g, float b) {
+	const float v = g * b;
+	return v > 2.2f ? 2.2f : (v < 0.0f ? 0.0f : v);
+}
+
 bool init() {
 	Result rc = ndspInit();
 	if (R_FAILED(rc)) {
@@ -29,6 +37,7 @@ bool init() {
 		return false;
 	}
 	ndspSetOutputMode(NDSP_OUTPUT_STEREO);
+	ndspSetMasterVol(1.0f);
 	return true;
 }
 
@@ -61,7 +70,7 @@ void playSfx(const Clip& clip, float left, float right, float rate) {
 	ndspChnSetInterp(ch, NDSP_INTERP_LINEAR);
 	ndspChnSetRate(ch, rate);
 	ndspChnSetFormat(ch, NDSP_FORMAT_MONO_PCM16);
-	float mix[12] = {left, right};
+	float mix[12] = {boostGain(left, kSfxBoost), boostGain(right, kSfxBoost)};
 	ndspChnSetMix(ch, mix);
 	ndspWaveBuf& b = sSfxBuf[slot];
 	memset(&b, 0, sizeof b);
@@ -72,7 +81,8 @@ void playSfx(const Clip& clip, float left, float right, float rate) {
 
 void musicVolume(float v) {
 	sMusicVolume = v;
-	float mix[12] = {v, v};
+	const float bv = boostGain(v, kMusicBoost);
+	float mix[12] = {bv, bv};
 	ndspChnSetMix(kMusicChannel, mix);
 }
 
@@ -146,7 +156,7 @@ void fuseStart(const Clip& c) {
 }
 
 void fuseMix(float left, float right) {
-	float mix[12] = {left, right};
+	float mix[12] = {boostGain(left, kSfxBoost), boostGain(right, kSfxBoost)};
 	ndspChnSetMix(kFuseChannel, mix);
 }
 

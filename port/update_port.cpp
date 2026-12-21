@@ -22,7 +22,8 @@ volatile int sResult;  // 0 working, 1 done, -1 failed
 volatile u32 sGot;
 u64 sExpect;
 bool sText;            // a text fetch, not an install
-char sUrl[600];
+char sUrl[1024];
+char sNetErr[96];
 char* sReply;
 size_t sReplyLen, sReplyCap;
 Handle sCia;
@@ -76,7 +77,7 @@ size_t toText(char* p, size_t size, size_t n, void*) {
 	const size_t add = size * n;
 	if (sReplyLen + add + 1 > sReplyCap) {
 		const size_t cap = (sReplyLen + add + 1) * 2;
-		if (cap > 512 * 1024) return 0;  // far bigger than a release list
+		if (cap > 1024 * 1024) return 0;  // generous cap for GitHub release JSON
 		char* t = (char*)realloc(sReply, cap);
 		if (!t) return 0;
 		sReply = t;
@@ -123,19 +124,34 @@ size_t toInstaller(char* p, size_t size, size_t n, void*) {
 void work(void*) {
 	CURL* c = curl_easy_init();
 	bool ok = false;
+	sNetErr[0] = 0;
+	struct curl_slist* hdrs = nullptr;
 	if (c) {
 		curl_easy_setopt(c, CURLOPT_URL, sUrl);
-		curl_easy_setopt(c, CURLOPT_USERAGENT, "FruitSlicer3DS");
+		curl_easy_setopt(c, CURLOPT_USERAGENT, "FruitSlicer3DS/2.2.0");
+		hdrs = curl_slist_append(nullptr, "Accept: application/vnd.github+json");
+		if (hdrs) curl_easy_setopt(c, CURLOPT_HTTPHEADER, hdrs);
 		curl_easy_setopt(c, CURLOPT_FOLLOWLOCATION, 1L);
 		curl_easy_setopt(c, CURLOPT_CAINFO, "romfs:/cacert.pem");
+		curl_easy_setopt(c, CURLOPT_SSLVERSION, CURL_SSLVERSION_TLSv1_2);
 		curl_easy_setopt(c, CURLOPT_CONNECTTIMEOUT, 20L);
 		curl_easy_setopt(c, CURLOPT_LOW_SPEED_LIMIT, 512L);
 		curl_easy_setopt(c, CURLOPT_LOW_SPEED_TIME, 20L);
 		curl_easy_setopt(c, CURLOPT_BUFFERSIZE, 64L * 1024);
 		curl_easy_setopt(c, CURLOPT_FAILONERROR, 1L);
 		curl_easy_setopt(c, CURLOPT_WRITEFUNCTION, sText ? toText : toInstaller);
-		ok = curl_easy_perform(c) == CURLE_OK;
+		const CURLcode rc = curl_easy_perform(c);
+		if (rc != CURLE_OK) {
+			long http = 0;
+			curl_easy_getinfo(c, CURLINFO_RESPONSE_CODE, &http);
+			if (http >= 400) snprintf(sNetErr, sizeof sNetErr, "HTTP %ld", http);
+			else snprintf(sNetErr, sizeof sNetErr, "Net error %d", (int)rc);
+		}
+		ok = rc == CURLE_OK;
+		if (hdrs) curl_slist_free_all(hdrs);
 		curl_easy_cleanup(c);
+	} else {
+		snprintf(sNetErr, sizeof sNetErr, "curl init failed");
 	}
 	if (sText) {
 		ok = ok && sReply;
@@ -266,6 +282,7 @@ int netPoll(float* progress) {
 }
 
 char* netText() { return sReply; }
+const char* netError() { return sNetErr; }
 
 // A CIA is already installed, and a 3DSX swaps in updateFinish: either way, closing the game is all that's left.
 void updateRestart() {}

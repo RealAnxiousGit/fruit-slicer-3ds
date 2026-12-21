@@ -196,10 +196,11 @@ bool running() { return aptMainLoop(); }
 static char sTyped[64];  // the keyboard hands back UTF-8, which is longer than the letters it holds
 static int sTypeResult, sTypeMax;
 static bool sTyping, sTypeNumeric;
-void textStart(const char* current, int maxLen, bool numericOnly) {
+void textStart(const char* current, int maxLen, bool numericOnly, const char* hint) {
 	sTypeMax = maxLen < (int)sizeof sTyped - 1 ? maxLen : (int)sizeof sTyped - 1;
 	sTypeNumeric = numericOnly;
 #ifdef AUTOTEST
+	(void)hint;
 	snprintf(sTyped, sizeof sTyped, "%s", current ? current : "");
 	sTypeResult = 0;
 	sTyping = true;
@@ -207,7 +208,7 @@ void textStart(const char* current, int maxLen, bool numericOnly) {
 	SwkbdState kb;
 	swkbdInit(&kb, numericOnly ? SWKBD_TYPE_NUMPAD : SWKBD_TYPE_QWERTY, 2, maxLen);
 	swkbdSetInitialText(&kb, current);
-	swkbdSetHintText(&kb, numericOnly ? "Enter number" : "Player name");
+	swkbdSetHintText(&kb, hint && hint[0] ? hint : (numericOnly ? "Enter number" : "Enter text"));
 	sTyped[0] = 0;
 	sTypeResult = swkbdInputText(&kb, sTyped, sizeof sTyped) == SWKBD_BUTTON_CONFIRM ? 1 : -1;
 	sTyping = true;

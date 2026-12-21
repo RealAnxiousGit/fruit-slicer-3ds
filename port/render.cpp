@@ -359,4 +359,15 @@ void tri(float x0, float y0, u32 c0, float x1, float y1, u32 c1, float x2, float
 	drawCallsLive++;
 }
 
+static float sInterpAlpha = 1.0f;
+static float sMenuUiScale = 1.0f;
+void setInterpAlpha(float a) { sInterpAlpha = clampf(a, 0.0f, 1.0f); }
+float interpAlpha() { return sInterpAlpha; }
+float displayAutoUiScale() { return 1.0f; }
+float menuUiScale() { return sMenuUiScale; }
+void setMenuUiScale(float s) { sMenuUiScale = s; }
+bool hdrActive() { return false; }
+float hdrPeakScale() { return 1.0f; }
+float hdrPaperScale() { return 1.0f; }
+
 }  // namespace gfx
