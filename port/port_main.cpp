@@ -243,6 +243,7 @@ void testTextFinish(bool accept) {
 #endif
 bool screenshotTriggered() { return false; }
 bool nextScreenshotPath(char*, int) { return false; }
+bool quickRestartTriggered() { return false; }
 }  // namespace port
 
 static aptHookCookie sAptCookie;
