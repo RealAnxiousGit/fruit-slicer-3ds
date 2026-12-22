@@ -2,7 +2,7 @@
 
 A free, fan-made fruit-slicing arcade game for the Nintendo 3DS. Swipe the touch screen to cut fruit out of the air, chain combos, draft roguelike upgrades, battle seeded bosses, and stay away from the bombs.
 
-**Version 2.1.0.** Tested on a real New 2DS XL and in the Azahar emulator. Old 3DS hardware and the look of stereoscopic 3D are still unconfirmed, so reports are welcome.
+**Version 2.2.0.** Tested on a real New 2DS XL and in the Azahar emulator. Old 3DS hardware and the look of stereoscopic 3D are still unconfirmed, so reports are welcome.
 
 <p>
   <img src="docs/screenshots/title.png" width="150" alt="Title screen with the logo on top and a menu of fruit to slice below">
@@ -66,7 +66,7 @@ Pick a Game shows six signs a page. The arrows beside the signs, or left and rig
 
 ## Coins, Shop, Records and Mods
 
-**Records:** a dedicated hub right next to Shop and Options housing **Stats**, **Fruit Journal**, **Appearance** (Boards, Sceneries, Fruit Skins, Splats, Blade Trails, Blades, plus 4 free Oscilloscope styles: `Rainbow`, `Simple White`, `Simple Green`, and `Bloomin' Blue`), **Radio** (full-track preview & equip music gallery with Grid/List toggle, search bar, and `Select` live Oscilloscope visualizer), and **Achievements** (30 platform achievements including StreetPass Challenge, with top-screen wide-banner toasts, Shop coin rewards, and silent retroactive unlocks for 2.0.0 saves).
+**Records:** a dedicated hub right next to Shop and Options housing **Stats**, **Fruit Journal**, **Appearance** (Boards, Sceneries, Fruit Skins, Splats, Blade Trails, Blades, plus 4 free Oscilloscope styles: `Rainbow`, `Simple White`, `Simple Green`, and `Bloomin' Blue`), **Radio** (full-track preview & equip music gallery with Grid/List toggle, search bar, Favorites star / `FAVS` filter / Favorites shuffle, and `Select` live Oscilloscope visualizer), and **Achievements** (30 platform achievements including StreetPass Challenge, with top-screen wide-banner toasts, Shop coin rewards, and silent retroactive unlocks for 2.0.0 saves).
 
 **Mods:** supports extracted folders and `.zip` archives on `sdmc:/3ds/FruitSlicer/mods/` (`modTemplate.zip` included) with runtime asset overrides, priority reordering, and LayeredFS fallback.
 
@@ -74,7 +74,7 @@ Pick a Game shows six signs a page. The arrows beside the signs, or left and rig
 
 **Shop:** spend coins on board themes, blade trails, splat colours, fruit skins (Solid Gold, Clear Glass, and Holographic with a custom PICA200 rainbow shader) and recorded/boss songs. Each tab shows six items; drag with the stylus for the rest. Items are tried on while selected; a song plays for 8 seconds, then your own music comes back. Use puts a song on as both the Menu and the Game Music.
 
-**Online Leaderboards & StreetPass:** submit personal bests with a 6-character tag across all modes over Wi-Fi (`libcurl` + `Mbed TLS`), or swap score cards and greetings via `cecd:u`. **Stats** has three tabs: **Personal**, **StreetPass**, and **Global** (Top 100 rankings).
+**Online Leaderboards & StreetPass:** submit personal bests with a 6-character tag across all modes over Wi-Fi (`libcurl` + `Mbed TLS`), or swap score cards and greetings via `cecd:u`. **Stats** has three tabs: **Personal**, **StreetPass**, and **Global** (Top 100 rankings with a platform filter: `ALL`, `PC`, `WEB`, `AND`, `3DS`). Orchard Blast also shows your run seed, supports custom unranked seeds, and displays a Pause Run Summary card.
 
 **Top-Screen Sceneries:** choose from 6 seamless parallax sceneries (`Dusk Orchard`, `Morning Meadow`, `Moonlit Bay`, `Sakura Grove`, `Autumn Harvest`, `Starlit Mountain`) in `Options -> Visuals -> Scenery`.
 
@@ -90,10 +90,10 @@ Each sign shows the main settings. Fine tuning and resets are on the Advanced pa
 
 | Section | Settings |
 | --- | --- |
-| Audio | Sound Effects, Music and Menu Sounds sliders. Menu Music, Game Music and Boss Music each choose Auto/Off or a track. Latency Test and Beat Timing. |
-| Visuals | Art Style (3D Models or 2D Stickers), Board, Scenery, Blade, Trail and 3D Depth. **Advanced Visuals:** Effects (None, Low, Medium, Full) and the speed savers Background, 3D Detail, Slice Style and Transitions, plus Seasonal Boards. |
+| Audio | Sound Effects, Music and Menu Sounds sliders. Spatial Audio (`Subtle`, `Full`, `Off`). Menu Music, Game Music and Boss Music each choose Auto/Off or a track. Latency Test and Beat Timing. |
+| Visuals | Art Style (3D Models or 2D Stickers), Board, Scenery, Blade, Trail, 3D Depth, Performance HUD, and Motion Blur (`Off`, `Subtle`, `Strong`). **Advanced Visuals:** Effects (None, Low, Medium, Full) and the speed savers Background, 3D Detail, Slice Style and Transitions, plus Seasonal Boards. |
 | Gameplay and Controls | Stylus Sensitivity, Difficulty (Easy, Normal, Hard, Insane), Misses Allowed, and Stick Slicing (Hold or Flick) and Point Speed for the Circle Pad. **Advanced Gameplay:** Fruit Speed, Bomb Amount, Slice Forgiveness, Frenzy Drain and Snap Assist. |
-| Accessibility | UI Scale, Larger Text, High Contrast, Colour-blind Mode, Slice Assist and Sound Captions. **Advanced Accessibility:** Calm Effects, Screen Shake and Game Speed. |
+| Accessibility | Display-aware UI Scale (`Auto`, `75%`, `85%`, `100%`, `125%`, `150%`, decoupled from fruit size), Larger Text, High Contrast, Colour-blind Mode, Slice Assist and Sound Captions. **Advanced Accessibility:** Calm Effects, Screen Shake and Game Speed. |
 | StreetPass | Enable/disable StreetPass, edit your greeting message, update outbox, and preview your top-screen card. |
 | Scores and Data | The Speed Test, Check for Updates, Check Now, reset leaderboard name, and reset scores or everything. |
 
@@ -111,7 +111,7 @@ A New 3DS starts with 3D models and full effects. An Old 3DS starts with 2D stic
 | A | Select |
 | B | Back one menu |
 | START | Pause and unpause. The pause menu has Resume, Options and Main Menu. |
-| SELECT | Show or hide the debug overlay |
+| SELECT | Orchard Blast Inventory, Pick a Game Mixer, or Radio Oscilloscope |
 | START + SELECT (title screen) | Quit to the Homebrew Launcher |
 
 The bottom screen holds the menus and the slicing area. The top screen shows the score, combos, timer and meter, and throws that leave the board carry on up into it before they fall back down. Stereoscopic 3D follows the depth slider.
@@ -155,7 +155,7 @@ It also sets the emulator up for speed: OpenGL (about half the memory of Vulkan 
 
 Audio works here because the setup script places a blank `dspfirm.cdc` on Azahar's virtual SD card. Azahar's emulated DSP doesn't read its contents, but a real 3DS needs a genuine dump.
 
-Press SELECT in-game for the debug overlay. For the full debug output, set Azahar's log filter to `*:Warning Debug.Emulated:Debug`. Once a second the game prints FPS, CPU and GPU load, draw calls, active objects and particles, and touch coordinates.
+To see the FPS/frame overlay, turn on **Performance HUD** in **Options > Visuals**. For the full debug output, set Azahar's log filter to `*:Warning Debug.Emulated:Debug`. Once a second the game prints FPS, CPU and GPU load, draw calls, active objects and particles, and touch coordinates.
 
 ## Build from source
 

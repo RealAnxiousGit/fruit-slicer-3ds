@@ -1,5 +1,23 @@
 # Changelog
 
+## 2.2.0
+
+**Updater Fix, Loudness Boost, Motion Blur & Quality-of-Life.** Saves from 2.1.0 carry over with your scores, coins, unlocks, achievements, and migrated UI scale setting intact.
+
+### New
+
+- **Motion Blur & Spatial Audio:** added `Motion Blur` (`Off`, `Subtle`, `Strong`) in `Options -> Visuals` and `Spatial Audio` (`Subtle`, `Full`, `Off`) in `Options -> Audio`.
+- **Display-Aware UI Scale:** expanded `UI Scale` to `Auto`, `75%`, `85%`, `100%`, `125%`, and `150%`, scaling HUD and menus without changing fruit size or hitboxes.
+- **Quality-of-Life:** Quick Restart on Pause and Result, Radio Favorites star with `FAVS` filter and Favorites shuffle, Beat Slice calibration shortcut, Orchard Blast seed display with custom unranked seeds and a Pause Run Summary card, and Online Top 100 platform filtering (`ALL`, `PC`, `WEB`, `AND`, `3DS`).
+
+### Changed & Fixed
+
+- **3DS Auto-Updater:** bundled a fresh Mozilla CA certificate store (`romfs/cacert.pem`), enforced TLS 1.2, added proper GitHub API headers, enlarged download and reply buffers, and surfaced clearer error messages when an update check fails.
+- **3DS Speaker Loudness:** raised NDSP output and mix gain with soft-clipping headroom so the game is clear over background noise on real 2DS and 3DS speakers.
+- **Search Keyboard Placeholder:** replaced the hardcoded `"Player name"` software-keyboard hint when searching in Radio and other non-name prompts.
+- Moved the Performance HUD toggle off `Select` into `Options -> Visuals` so `Select` stays dedicated to Inventory, Mixer, and the Radio Oscilloscope.
+- Tightened fruit hitboxes for cleaner slice accuracy and widened label and plank-rivet clearance on narrow layouts.
+
 ## 2.1.0
 
 **Records, Radio, Achievements, Mods & Orchard Blast Rebalance.** Saves from 2.0.0 carry over seamlessly and silently unlock retroactive achievements on first boot.
