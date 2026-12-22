@@ -244,6 +244,16 @@ void testTextFinish(bool accept) {
 bool screenshotTriggered() { return false; }
 bool nextScreenshotPath(char*, int) { return false; }
 bool quickRestartTriggered() { return false; }
+void restartApp() {}
+void clipboardSet(const char*) {}
+bool clipboardGet(char* out, int size) {
+	if (out && size > 0) out[0] = 0;
+	return false;
+}
+void textEdStart() {}
+void textEdStop() {}
+bool textEdActive() { return false; }
+bool textEdPoll(TextKeyEvent*) { return false; }
 }  // namespace port
 
 static aptHookCookie sAptCookie;
